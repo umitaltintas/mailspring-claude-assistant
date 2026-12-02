@@ -1,0 +1,28 @@
+{
+  "name": "claude-assistant",
+  "version": "0.1.0",
+  "main": "./lib/main",
+  "title": "Claude Asistan",
+  "description": "Claude Code CLI ile mail özeti, yanıt taslağı, temizlik önerisi, özetli yazdırma, doğal dille arama ve maillere soru sorma.",
+  "license": "MIT",
+  "engines": {
+    "mailspring": "*"
+  },
+  "windowTypes": {
+    "default": true,
+    "thread-popout": true,
+    "composer": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/umitaltintas/mailspring-claude-assistant"
+  },
+  "keywords": [
+    "mailspring",
+    "mailspring-plugin",
+    "claude",
+    "claude-code",
+    "email",
+    "ai"
+  ]
+}

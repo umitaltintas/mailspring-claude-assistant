@@ -1,0 +1,461 @@
+@import 'ui-variables';
+
+.btn-toolbar.btn-claude-assistant {
+  font-weight: 600;
+  padding-left: 10px;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+
+// Arama çubuğu order:-100; hemen sağına yerleş, onunla aynı görünümde
+.btn-claude-search {
+  order: -99;
+  height: 23px;
+  margin-top: 5px;
+  margin-left: 6px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: @border-radius-base;
+  background: @input-bg;
+  box-shadow: @shadow-border;
+  color: @text-color-subtle;
+  font-size: 12px;
+  line-height: 23px;
+  white-space: nowrap;
+  cursor: pointer;
+  &:hover {
+    color: @text-color;
+  }
+}
+
+.claude-assistant-panel {
+  display: flex;
+  flex-direction: column;
+  width: 560px;
+  max-height: 520px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  text-align: left;
+  color: @text-color;
+
+  .ca-header {
+    margin-bottom: 10px;
+    h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+    .ca-context {
+      color: @text-color-subtle;
+      font-size: 12px;
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .ca-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .ca-body {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  .ca-hint {
+    color: @text-color-subtle;
+    font-size: 12px;
+  }
+
+  .ca-busy {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: @text-color-subtle;
+    margin: 8px 0;
+  }
+  .ca-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid fade(@text-color, 25%);
+    border-top-color: @component-active-color;
+    border-radius: 50%;
+    animation: ca-spin 0.8s linear infinite;
+  }
+  @keyframes ca-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .ca-error {
+    white-space: pre-wrap;
+    background: fade(#d9534f, 12%);
+    border: 1px solid fade(#d9534f, 40%);
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 8px 0;
+    user-select: text;
+  }
+  .ca-notice {
+    background: fade(#3c9d5d, 12%);
+    border: 1px solid fade(#3c9d5d, 40%);
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 8px 0;
+  }
+
+  .ca-summary {
+    user-select: text;
+    line-height: 1.5;
+    h4 {
+      margin: 12px 0 4px;
+      font-size: 13px;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+  }
+  .ca-badges {
+    display: flex;
+    gap: 6px;
+  }
+  .ca-badge {
+    font-size: 11px;
+    border-radius: 10px;
+    padding: 2px 8px;
+    background: fade(@text-color, 10%);
+  }
+  .ca-prio-high {
+    background: fade(#d9534f, 20%);
+  }
+  .ca-reply {
+    background: fade(#f0ad4e, 25%);
+  }
+
+  .ca-reply-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 6px 8px;
+    }
+    .btn {
+      align-self: flex-start;
+    }
+  }
+
+  .ca-cleanup {
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    td {
+      padding: 6px 4px;
+      border-bottom: 1px solid fade(@text-color, 10%);
+      vertical-align: top;
+    }
+    .ca-subject {
+      width: 100%;
+    }
+    .ca-subj {
+      font-weight: 600;
+    }
+    .ca-reason {
+      color: @text-color-subtle;
+      font-size: 12px;
+    }
+    tr.ca-act-trash .ca-subj {
+      color: #c9302c;
+    }
+    tr.ca-act-keep {
+      opacity: 0.65;
+    }
+  }
+  .ca-cleanup-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    span {
+      color: @text-color-subtle;
+      font-size: 12px;
+    }
+  }
+
+  textarea,
+  select,
+  .ca-search-input {
+    background: @input-bg;
+    color: @text-color;
+    border: 1px solid @input-border-color;
+    border-radius: @border-radius-base;
+  }
+
+  .ca-search-input {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 15px;
+    padding: 8px 10px;
+  }
+  &.claude-search-modal {
+    width: 460px;
+  }
+
+  .ca-search-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+  }
+}
+
+.claude-assistant-panel.claude-search-modal {
+  &.wide {
+    width: 600px;
+  }
+
+  .ca-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid fade(@text-color, 12%);
+    margin-bottom: 10px;
+  }
+  .ca-tab {
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: @text-color-subtle;
+    padding: 4px 10px 6px;
+    font-size: 13px;
+    cursor: pointer;
+    &.active {
+      color: @text-color;
+      border-bottom-color: @component-active-color;
+      font-weight: 600;
+    }
+  }
+
+  .ca-ask {
+    margin-top: 12px;
+    max-height: 420px;
+    overflow-y: auto;
+    user-select: text;
+  }
+  .ca-ask-question {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .ca-step {
+    font-size: 12px;
+    color: @text-color-subtle;
+    padding-left: 22px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ca-sources {
+    margin-top: 12px;
+    h4 {
+      margin: 0 0 4px;
+      font-size: 12px;
+      color: @text-color-subtle;
+    }
+  }
+  .ca-source {
+    display: block;
+    padding: 3px 0;
+    color: @text-color-link;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  .ca-ask-clear {
+    margin-top: 10px;
+  }
+}
+
+.btn-toolbar.btn-claude-composer {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.claude-assistant-panel.claude-composer-panel {
+  width: auto;
+  max-height: none;
+  margin: 0 8px 4px;
+  padding: 10px 12px;
+  border: 1px solid fade(@text-color, 15%);
+  border-radius: 6px;
+  .ca-composer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    h3 {
+      font-size: 14px;
+    }
+  }
+  .ca-close {
+    padding: 0 8px;
+    line-height: 20px;
+    height: 22px;
+  }
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+  .ca-composer-row,
+  .ca-done-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 8px 0 12px;
+  }
+  .ca-done-row {
+    margin: 8px 0 0;
+  }
+  .ca-subtle-label {
+    font-size: 12px;
+    color: @text-color-subtle;
+    margin-bottom: 6px;
+  }
+  .ca-actions {
+    margin-bottom: 4px;
+  }
+}
+
+// Claude logolu butonlar
+.btn-claude-assistant,
+.btn-claude-composer,
+.btn-claude-search {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  .claude-logo {
+    flex-shrink: 0;
+  }
+}
+
+.btn-toolbar.btn-claude-assistant,
+.btn-toolbar.btn-claude-composer {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.claude-composer-panel .ca-composer-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+// Claude cevaplarındaki Markdown
+.claude-assistant-panel .ca-markdown {
+  white-space: normal;
+  line-height: 1.5;
+  user-select: text;
+  p {
+    margin: 0 0 8px;
+  }
+  .md-heading {
+    margin: 12px 0 4px;
+    font-weight: 600;
+    color: @text-color;
+  }
+  h3.md-heading {
+    font-size: 15px;
+  }
+  h4.md-heading,
+  h5.md-heading,
+  h6.md-heading {
+    font-size: 13px;
+  }
+  ul,
+  ol {
+    margin: 0 0 8px;
+    padding-left: 20px;
+  }
+  li {
+    margin: 2px 0;
+  }
+  li > ul,
+  li > ol {
+    margin: 2px 0 0;
+  }
+  code {
+    font-family: monospace;
+    font-size: 12px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: fade(@text-color, 10%);
+  }
+  pre {
+    margin: 0 0 8px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    background: fade(@text-color, 8%);
+    overflow-x: auto;
+    code {
+      padding: 0;
+      background: none;
+    }
+  }
+  blockquote {
+    margin: 0 0 8px;
+    padding: 2px 10px;
+    border-left: 3px solid fade(@text-color, 25%);
+    color: @text-color-subtle;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid fade(@text-color, 15%);
+    margin: 10px 0;
+  }
+  a {
+    color: @text-color-link;
+    cursor: pointer;
+  }
+  .md-table-wrap {
+    overflow-x: auto;
+    margin: 0 0 8px;
+  }
+  table {
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th,
+  td {
+    border: 1px solid fade(@text-color, 15%);
+    padding: 4px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: fade(@text-color, 6%);
+    font-weight: 600;
+  }
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
